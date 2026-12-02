@@ -1,13 +1,13 @@
 # Erdős Problem 78: Non-Constructive Exponential Lower Bound for Diagonal Ramsey Numbers
 
-A Palomar-compliant Lean `v4.35.0` / Mathlib formalization of **Erdős's 1947 probabilistic lower bound** for diagonal Ramsey numbers $R(k) = R(K_k, K_k)$, closing the open `sorry` for `Erdos78.erdos_78.variants.nonconstructive` in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/78.lean`).
+A Palomar-compliant Lean `v4.35.0` / Mathlib formalization of **Erdős's 1947 probabilistic lower bound** for diagonal Ramsey numbers $R(k) = R(K_k, K_k)$, supplying a complete proof of the pinned upstream statement `Erdos78.erdos_78.variants.nonconstructive` from `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/78.lean`, commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`).
 
 ## Main Theorems
 
 | Theorem | Statement | Status |
 |---|---|---|
-| `Erdos78.erdos_78.variants.nonconstructive` | `∃ C > (1 : ℝ), ∀ᶠ k in atTop, C ^ k < (SimpleGraph.diagonalRamsey k : ℝ)` | Proved (verbatim upstream signature) |
-| `Erdos78.erdos_78.variants.erdos_1947` | `∀ k ≥ 3, (Real.sqrt 2) ^ k < (SimpleGraph.diagonalRamsey k : ℝ)` | Proved |
+| `Erdos78.erdos_78.variants.nonconstructive` | `∃ C > (1 : ℝ), ∀ᶠ k in atTop, C ^ k < (SimpleGraph.diagonalRamsey k : ℝ)` | Proved (verbatim upstream signature at commit `9097e2f9`) |
+| `Erdos78.erdos_78.variants.erdos_1947` | `∀ k ≥ 3, (Real.sqrt 2) ^ k < (SimpleGraph.diagonalRamsey k : ℝ)` | Proved (**local extension**, not in upstream `78.lean`) |
 
 ## Proof Outline
 
@@ -19,17 +19,19 @@ A Palomar-compliant Lean `v4.35.0` / Mathlib formalization of **Erdős's 1947 pr
 ## Verification
 
 ```bash
+lake exe cache get
 lake --wfail build Erdos78 Solution
+lake build Challenge
 ```
 
 - **Toolchain:** `leanprover/lean4:v4.35.0`
-- **Build:** `0` errors, `0` warnings
-- **Completeness:** `0` `sorry`, `0` `admit`, `0` `native_decide`
+- **Build:** `0` errors, `0` warnings for `Erdos78` and `Solution` (`Challenge.lean` contains only the deliberate Palomar `sorry` placeholders)
+- **Completeness:** `0` `sorry` in `Erdos78` and `Solution`, `0` `admit`, `0` `native_decide`
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` only
 
 ## Repository Layout
 
-- `Challenge.lean` — Palomar challenge module (verbatim upstream definitions and theorem signatures)
+- `Challenge.lean` — Palomar challenge module (verbatim upstream definitions and `nonconstructive` signature at commit `9097e2f9`, plus local extension `erdos_1947`)
 - `Erdos78/Defs.lean` — Shared definitions (`SimpleGraph.graphRamsey`, `classicalRamsey`, `diagonalRamsey`)
 - `Erdos78.lean` — Complete proof
 - `Solution.lean` — Palomar solution module exporting the proved theorems

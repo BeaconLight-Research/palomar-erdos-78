@@ -7,18 +7,17 @@ project:
     A complete, sorry-free Lean 4 / Mathlib formalization of Erdős's 1947 non-constructive
     probabilistic lower bound for diagonal Ramsey numbers R(k) = R(K_k, K_k). Proves the verbatim
     upstream statement Erdos78.erdos_78.variants.nonconstructive from
-    google-deepmind/formal-conjectures (∃ C > 1, ∀ᶠ k in atTop, C ^ k < diagonalRamsey k)
-    together with the explicit form Erdos78.erdos_78.variants.erdos_1947
-    ((Real.sqrt 2) ^ k < diagonalRamsey k for all k ≥ 3). Includes a self-contained proof of
-    finite Ramsey's theorem (establishing nonemptiness of the sInf defining diagonalRamsey)
-    and an elementary finite-set counting proof of the union bound 2 * C(n, k) < 2 ^ C(k, 2).
+    google-deepmind/formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    (∃ C > 1, ∀ᶠ k in atTop, C ^ k < diagonalRamsey k) together with the local extension
+    Erdos78.erdos_78.variants.erdos_1947 ((Real.sqrt 2) ^ k < diagonalRamsey k for all k ≥ 3).
+    Includes a self-contained proof of finite Ramsey's theorem (establishing nonemptiness of the
+    sInf defining diagonalRamsey) and an elementary finite-set counting proof of the union bound
+    2 * C(n, k) < 2 ^ C(k, 2).
   authors:
-    - name: "Drew Garman"
-      github: "idirectships"
+    - "Drew Garman (@idirectships)"
   license: "MIT"
   responsible_maintainers:
-    - name: "Drew Garman"
-      github: "idirectships"
+    - "Drew Garman (@idirectships)"
 
 classification:
   arxiv: ["math.CO"]
@@ -66,25 +65,25 @@ status:
     without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
-    - method: "manual"
-      models: []
-      framework: "n/a"
+    - method: "agent"
+      models: ["claude-opus-4-6", "gpt-5.4"]
+      framework: "Lean 4 / Mathlib interactive proof development"
       tool_setup: >-
-        Lean 4.35.0 and Mathlib with interactive proof checking, finite Ramsey existence
-        induction, and Finset edge-subset counting.
+        AI-assisted proof engineering verified mechanically with Lean 4.35.0 and Mathlib, using
+        finite Ramsey existence induction and Finset edge-subset counting.
       cost:
         wall_time: "completed in 2026"
         spend_usd: "not tracked"
         hardware: "local workstation"
-      prompting_notes: "n/a"
+      prompting_notes: "Iterative human-directed AI proof synthesis and kernel verification."
   spend_usd: "not tracked"
   notes: >-
-    Verified mechanically with Lean 4.35.0 (`lake --wfail build Erdos78 Solution`) and
-    standard-axiom checks (`propext`, `Classical.choice`, `Quot.sound` only).
+    Verified mechanically with Lean 4.35.0 (`lake --wfail build Erdos78 Solution` and
+    `lake build Challenge`) and `#print axioms` (`propext`, `Classical.choice`, `Quot.sound` only).
 
 fidelity:
   divergences: >-
@@ -92,7 +91,8 @@ fidelity:
     SimpleGraph.diagonalRamsey, and the theorem declaration
     Erdos78.erdos_78.variants.nonconstructive match google-deepmind/formal-conjectures commit
     9097e2f90e66d2f6244209cb1c07f7120d17ec53 verbatim in namespace and type. No hypotheses were
-    added, strengthened, or weakened.
+    added, strengthened, or weakened. Erdos78.erdos_78.variants.erdos_1947 is a local extension
+    not present in upstream 78.lean.
 
 review:
   status: "self-assessed"
