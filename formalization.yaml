@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 78: Non-Constructive Exponential Lower Bound for Diagonal Ramsey Numbers in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Erdős's 1947 non-constructive
+    probabilistic lower bound for diagonal Ramsey numbers R(k) = R(K_k, K_k). Proves the verbatim
+    upstream statement Erdos78.erdos_78.variants.nonconstructive from
+    google-deepmind/formal-conjectures (∃ C > 1, ∀ᶠ k in atTop, C ^ k < diagonalRamsey k)
+    together with the explicit form Erdos78.erdos_78.variants.erdos_1947
+    ((Real.sqrt 2) ^ k < diagonalRamsey k for all k ≥ 3). Includes a self-contained proof of
+    finite Ramsey's theorem (establishing nonemptiness of the sInf defining diagonalRamsey)
+    and an elementary finite-set counting proof of the union bound 2 * C(n, k) < 2 ^ C(k, 2).
+  authors:
+    - name: "Drew Garman"
+      github: "idirectships"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Drew Garman"
+      github: "idirectships"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05C55"]
+
+sources:
+  - title: "Some remarks on the theory of graphs"
+    authors:
+      - "Paul Erdős"
+    id: "doi:10.1090/S0002-9904-1947-08785-1"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9904-1947-08785-1"
+    relationship: "formalizes"
+    note: >-
+      Bull. Amer. Math. Soc. 53 (1947), 292-294. Introduces the probabilistic method to prove
+      R(k, k) > 2^(k/2) for all k >= 3 via a counting bound on 2-colorings of K_n.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 78"
+    authors:
+      - "Thomas Bloom"
+    id: "Erdos-Problem-78"
+    type: "website"
+    location: "https://www.erdosproblems.com/78"
+    relationship: "formalizes"
+    note: >-
+      Erdős Problems database entry for Problem 78 recording Erdős's 1947 non-constructive
+      exponential lower bound R(k) > 2^(k/2) for k >= 3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/78.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions SimpleGraph.graphRamsey, SimpleGraph.classicalRamsey,
+      SimpleGraph.diagonalRamsey (from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean)
+      and the theorem declaration Erdos78.erdos_78.variants.nonconstructive match
+      google-deepmind/formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53 verbatim.
+
+status:
+  scope: >-
+    Proves Erdos78.erdos_78.variants.nonconstructive (verbatim upstream signature) and
+    Erdos78.erdos_78.variants.erdos_1947 ((Real.sqrt 2) ^ k < diagonalRamsey k for all k >= 3),
+    without sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib with interactive proof checking, finite Ramsey existence
+        induction, and Finset edge-subset counting.
+      cost:
+        wall_time: "completed in 2026"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Verified mechanically with Lean 4.35.0 (`lake --wfail build Erdos78 Solution`) and
+    standard-axiom checks (`propext`, `Classical.choice`, `Quot.sound` only).
+
+fidelity:
+  divergences: >-
+    The definitions SimpleGraph.graphRamsey, SimpleGraph.classicalRamsey,
+    SimpleGraph.diagonalRamsey, and the theorem declaration
+    Erdos78.erdos_78.variants.nonconstructive match google-deepmind/formal-conjectures commit
+    9097e2f90e66d2f6244209cb1c07f7120d17ec53 verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks (`lake --wfail build Erdos78 Solution` with 0 errors and 0 warnings), exact type
+    matching between Challenge and Solution, and standard-axiom verification. No independent
+    human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Erdos78"
+  statements:
+    - source: "FormalConjectures ErdosProblems/78.lean (Erdős 1947 non-constructive bound)"
+      lean: "Erdos78.erdos_78.variants.nonconstructive"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Erdos78.erdos_78.variants.nonconstructive
+        from FormalConjectures/ErdosProblems/78.lean at commit
+        9097e2f90e66d2f6244209cb1c07f7120d17ec53; proved using C = Real.sqrt 2 and only
+        [propext, Classical.choice, Quot.sound].
+    - source: "Erdős (1947), Bull. Amer. Math. Soc. 53, 292-294"
+      lean: "Erdos78.erdos_78.variants.erdos_1947"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Explicit form (Real.sqrt 2) ^ k < SimpleGraph.diagonalRamsey k for every k >= 3,
+        proved via finite Ramsey existence and Finset counting on upper-triangular edge sets.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter layout, and statement definitions from
+  Google DeepMind's Formal Conjectures repository (Apache-2.0).
